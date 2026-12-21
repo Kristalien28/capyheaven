@@ -106,41 +106,75 @@
 
       .navbar {
         position: fixed;
-        bottom: 10px;
-        left: 0;
-        right: 0;
-        display: flex;
-        width: 92%;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
         max-width: 700px;
-        margin: 0 auto;
-        padding: 8px;
-        border: 1px solid #ccc;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
         border-radius: 20px;
-        background-color: #fffaef;
         box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
       }
 
       .navbar a {
         flex: 1;
+        text-align: center;
         padding: 6px 0;
         border-radius: 12px;
         color: #7b8065;
+        text-decoration: none;
         font-family: Arial, sans-serif;
-        font-size: 18px;
+        font-size: 15px;
         font-weight: bold;
-        text-align: center;
+      }
+
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
         text-decoration: none;
       }
 
-      .navbar span {
-        display: block;
-        font-size: 11px;
-        font-weight: normal;
-      }
-
-      .navbar .active {
-        background-color: #8e9e7e;
-        color: #fffaf0;
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
       }
 
       /* biar di HP gak berantakan */
@@ -157,6 +191,9 @@
         }
         body {
           font-size: 16px;
+        }
+        .navbar a {
+          font-size: 12px;
         }
       }
     </style>
@@ -202,13 +239,19 @@
       </div>
     </div>
 
-    <nav class="navbar">
-      <a href="index.html#home">⌂<span>Home</span></a>
-      <a href="kesehatan.html" class="active">✎<span>Akademik</span></a>
-      <a href="artikel.html">▤<span>Artikel</span></a>
-      <a href="chat.html">♡<span>Chat</span></a>
-      <a href="hub.html">✿<span>Hub</span></a>
-      <a href="kontak.html">✉<span>Contact</span></a>
-    </nav>
+     <div class="navbar">
+      <a href="index.html" class="active"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
+    </div>
   </body>
 </html>
