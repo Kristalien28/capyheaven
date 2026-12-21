@@ -167,55 +167,134 @@
       }
 
       /* form */
-      .kontak {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-      }
+     
+/* ===== CONTACT US FORM ===== */
 
-      .kontak form {
-        flex: 1;
-        min-width: 260px;
-        display: flex;
-        flex-direction: column;
-        gap: 15px;
-        max-width: 520px;
-      }
+#formPesan {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 100%;
+  margin-top: 25px;
+}
 
-      .kontak input,
-      .kontak textarea {
-        width: 100%;
-        padding: 14px 25px;
-        background: #fdfafa;
-        border: 4px solid #ece2d9;
-        border-radius: 40px;
-        font-family: "Pavanam", sans-serif;
-        font-size: 18px;
-        outline: none;
-      }
+#formPesan input,
+#formPesan textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 18px;
+  border: 1.5px solid #e5d9c5;
+  border-radius: 14px;
+  background-color: #fffdf8;
+  color: #594b3c;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  transition: 0.3s ease;
+}
 
-      .kontak textarea {
-        height: 120px;
-        resize: none;
-      }
+#formPesan input:focus,
+#formPesan textarea:focus {
+  border-color: #a8ad83;
+  box-shadow: 0 0 0 3px rgba(168, 173, 131, 0.15);
+}
 
-      .tombol-kirim {
-        padding: 12px 35px;
-        background: #8e9e7e;
-        color: #fffaf0;
-        border: none;
-        border-radius: 40px;
-        font-family: "Paytone One", sans-serif;
-        font-size: 18px;
-        cursor: pointer;
-        align-self: flex-start;
-      }
+#formPesan textarea {
+  min-height: 130px;
+  resize: vertical;
+}
 
-      .tombol-kirim:hover {
-        background: #7a8a6a;
-      }
+#formPesan input::placeholder,
+#formPesan textarea::placeholder {
+  color: #aaa08f;
+}
+
+#formPesan .tombol-kirim {
+  align-self: flex-start;
+  padding: 13px 30px;
+  border: none;
+  border-radius: 12px;
+  background-color: #a8ad83;
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+#formPesan .tombol-kirim:hover {
+  background-color: #858c65;
+  transform: translateY(-2px);
+}
+
+
+/* ===== PESAN MASUK ===== */
+
+#daftarPesan {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 35px;
+  padding: 28px;
+  background-color: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 5px 20px rgba(90, 75, 55, 0.06);
+}
+
+#daftarPesan h3 {
+  color: #594b3c;
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+#hasilPesan {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  color: #806b55;
+  line-height: 1.6;
+}
+
+#hasilPesan > div {
+  padding: 18px;
+  background-color: #faf6ee;
+  border: 1px solid #eee5d6;
+  border-radius: 16px;
+  overflow-wrap: anywhere;
+}
+
+#hasilPesan h4 {
+  color: #594b3c;
+  font-size: 17px;
+  margin: 0 0 8px;
+}
+
+#hasilPesan p {
+  margin: 5px 0;
+  color: #80715e;
+  font-size: 14px;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 600px) {
+  #formPesan {
+    gap: 12px;
+  }
+
+  #daftarPesan {
+    padding: 20px;
+    margin-top: 25px;
+  }
+
+  #daftarPesan h3 {
+    font-size: 21px;
+  }
+
+  #formPesan .tombol-kirim {
+    width: 100%;
+  }
+}
+
 
       /* navbar bawah */
       .navbar {
@@ -409,12 +488,23 @@
             alt="Contact Us"
             style="width: 300px; max-width: 100%; margin-bottom: 20px"
           />
-          <form onsubmit="kirimPesan(event)">
-            <input type="text" placeholder="Nama" required />
-            <input type="email" placeholder="Email" required />
-            <textarea placeholder="Pesan" required></textarea>
-            <button type="submit" class="tombol-kirim">Kirim</button>
-          </form>
+          <form id="formPesan">
+  <input type="text" id="nama" placeholder="Nama" required />
+
+  <input type="email" id="email" placeholder="Email" required />
+
+  <textarea id="pesan" placeholder="Pesan" required></textarea>
+
+  <button type="submit" class="tombol-kirim">Kirim</button>
+</form>
+
+<!-- Tempat menampilkan pesan -->
+<div class="daftar-pesan">
+  <h3>Pesan Masuk</h3>
+  <div id="hasilPesan">
+    <p>Belum ada pesan masuk.</p>
+  </div>
+</div>
         </div>
         <img
           src="gambar/k-capy-surat.png"
@@ -442,11 +532,48 @@
     </div>
 
     <script>
-      function kirimPesan(e) {
-        e.preventDefault();
-        alert("Pesan kamu sudah terkirim ke Capy!");
-        e.target.reset();
-      }
+      const form = document.getElementById("formPesan");
+const hasilPesan = document.getElementById("hasilPesan");
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  // Mengambil data dari form
+  const nama = document.getElementById("nama").value;
+  const email = document.getElementById("email").value;
+  const pesan = document.getElementById("pesan").value;
+
+  // Menghapus tulisan pesan kosong
+  if (hasilPesan.querySelector("p")?.textContent ===
+      "Belum ada pesan masuk.") {
+    hasilPesan.innerHTML = "";
+  }
+
+  // Membuat kotak pesan baru
+  const kartu = document.createElement("div");
+  kartu.className = "pesan-card";
+
+  const judul = document.createElement("h4");
+  judul.textContent = nama;
+
+  const alamat = document.createElement("p");
+  alamat.textContent = "Email: " + email;
+
+  const isi = document.createElement("p");
+  isi.textContent = "Pesan: " + pesan;
+
+  kartu.appendChild(judul);
+  kartu.appendChild(alamat);
+  kartu.appendChild(isi);
+
+  // Menampilkan pesan
+  hasilPesan.prepend(kartu);
+
+  // Mengosongkan form
+  form.reset();
+
+  alert("Pesan berhasil dikirim!");
+});
     </script>
   </body>
 </html>
