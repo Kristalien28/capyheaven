@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capy Haven</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Paytone+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Paytone One", sans-serif;
+        background: #fdf5e8;
+        color: #9e817c;
+        text-align: center;
+      }
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+      a {
+        text-decoration: underline;
+      }
+
+      /* header */
+      header {
+        background: url(gambar/hero.jpg) center bottom / cover;
+        padding: 30px 5% 160px;
+        text-align: left;
+      }
+      header img {
+        display: block;
+      }
+      .logo {
+        width: 40%;
+        min-width: 180px;
+      }
+      .tagline {
+        width: 30%;
+        min-width: 140px;
+        margin: 10px 0 0 5%;
+      }
+
+      /* menu */
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: -90px;
+      }
+      nav a {
+        width: 110px;
+        font-size: 16px;
+      }
+      nav .ikon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 8px;
+        background: #fff8e8;
+        border-radius: 50%;
+        box-shadow: 2px 2px 8px #0003;
+      }
+      nav .ikon img {
+        width: auto;
+        max-width: 60%;
+        max-height: 60%;
+      }
+
+      /* judul pil */
+      .pil {
+        display: inline-block;
+        max-width: 90%;
+        margin: 40px 0;
+        padding: 20px 40px;
+        background: #ffeacf;
+        border: 8px dotted #d9b8a0;
+        border-radius: 80px;
+        color: #fff;
+        font-size: 50px;
+        text-shadow: 2px 2px 4px #0006;
+      }
+
+      /* bagian bergaris hijau */
+      .garis {
+        padding: 30px 5%;
+        background: repeating-linear-gradient(
+          #fcf3e6 0 60px,
+          #dce5bc 60px 120px
+        );
+      }
+      .baris {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+      .kartu-gambar {
+        width: 280px;
+        padding: 20px;
+        background: #fff3d6;
+        border-radius: 20px;
+        box-shadow: 2px 2px 8px #0003;
+      }
+      .kartu-gambar img {
+        width: 100%;
+      }
+      .bubble {
+        flex: 1;
+        min-width: 260px;
+        max-width: 700px;
+        padding: 25px 30px;
+        background: #fff;
+        border-radius: 30px;
+        font-size: 22px;
+        text-align: left;
+        line-height: 1.5;
+      }
+      .bubble h2 {
+        margin: 0;
+        color: #e8a09a;
+        font-size: 40px;
+      }
+      .catatan {
+        max-width: 330px;
+        padding: 20px;
+        background: #fff;
+        border: 3px dashed #6b4d3f;
+        border-radius: 30px;
+        color: #d1c388;
+        font-size: 17px;
+      }
+      .label {
+        padding: 10px 40px;
+        background: #ffeacf;
+        border: 6px dotted #d9b8a0;
+        border-radius: 40px;
+        color: #7a6560;
+        font-size: 30px;
+      }
+      .kanan {
+        text-align: right;
+      }
+
+      /* mengapa remaja berat */
+      .remaja {
+        padding: 40px 5%;
+        background: linear-gradient(#fdf5e8, #ffeedd);
+      }
+      .remaja h2 {
+        margin: 0 0 20px;
+        color: #eefaff;
+        font-size: 48px;
+        text-shadow: 3px 3px 0 #9ec6d8;
+      }
+      .remaja p {
+        max-width: 1000px;
+        margin: 0 auto 40px;
+        padding: 30px;
+        background: #fffaf6;
+        border-radius: 60px;
+        font-size: 22px;
+        line-height: 1.5;
+      }
+      .tiga {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+      }
+      .tiga .kartu-gambar {
+        width: 220px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fffaf6;
+      }
+      .tiga .kartu-gambar img {
+        width: auto;
+        max-height: 100%;
+      }
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #dce5bc;
+        border-radius: 40px;
+        color: #fff;
+        font-size: 24px;
+      }
+      .tag img {
+        width: 40px;
+      }
+      .gangguan {
+        display: inline-block;
+        max-width: 90%;
+        margin-top: 50px;
+        padding: 30px 60px;
+        background: #e6f6ff;
+        border: 8px solid #c3e3f2;
+        border-radius: 80px;
+        color: #fff;
+        font-size: 56px;
+        text-shadow: 2px 2px 4px #0006;
+      }
+
+      /* gambar tidur */
+      .tidur {
+        display: block;
+        width: 100%;
+        margin-top: 40px;
+      }
+
+      /* butuh bantuan */
+      .bantuan {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        padding: 40px 5%;
+        background: #fff4e8;
+      }
+      .bantuan > div {
+        flex: 1;
+        min-width: 280px;
+      }
+      .bantuan h2 {
+        margin: 0 0 20px;
+        color: #c6c6b0;
+        font-size: 48px;
+        text-shadow: 2px 2px 0 #9a9a80;
+      }
+      .bantuan p {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 25px;
+        background: #b6bba2;
+        border-radius: 50px;
+        color: #fff8e8;
+        font-size: 22px;
+        line-height: 1.4;
+      }
+      .find {
+        display: inline-block;
+        margin: 0 0 10px;
+        padding: 10px 40px;
+        background: #fff;
+        border-radius: 40px;
+        color: #fff8e8;
+        font-size: 48px;
+        text-shadow: 2px 2px 0 #b0b090;
+      }
+      .explore {
+        margin: 10px 0 0;
+        color: #c27b7b;
+        font-size: 44px;
+      }
+
+      /* footer */
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        margin: 30px auto;
+        padding: 30px 40px;
+        max-width: 900px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+      footer a {
+        color: #effae4;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      /* HP */
+      @media (max-width: 700px) {
+        .pil {
+          font-size: 28px;
+          padding: 15px 20px;
+          border-width: 5px;
+        }
+        .remaja h2,
+        .bantuan h2 {
+          font-size: 30px;
+        }
+        .bubble,
+        .remaja p,
+        .bantuan p {
+          font-size: 17px;
+        }
+        .bubble h2 {
+          font-size: 30px;
+        }
+        .gangguan {
+          font-size: 30px;
+          padding: 20px 25px;
+        }
+        .find {
+          font-size: 32px;
+        }
+        .explore {
+          font-size: 28px;
+        }
+        .kanan {
+          text-align: center;
+        }
+        header {
+          padding-bottom: 100px;
+        }
+        nav {
+          margin-top: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="gambar/logo.png" alt="Capy Haven" />
+      <img
+        class="tagline"
+        src="gambar/tagline.png"
+        alt="A little space to breathe, feel, and grow."
+      />
+    </header>
+
+    <nav>
+      <a href="#home"
+        ><div class="ikon"><img src="gambar/home.png" alt="" /></div>
+        <span style="color: #f2d373">HOME</span></a
+      >
+      <a href="#chat"
+        ><div class="ikon"><img src="gambar/chat.png" alt="" /></div>
+        <span style="color: #c29d80">CHAT WITH CAPY</span></a
+      >
+      <a href="#interact"
+        ><div class="ikon"><img src="gambar/interact.png" alt="" /></div>
+        <span style="color: #9ec6d8">INTERACT HUB</span></a
+      >
+      <a href="#contact"
+        ><div class="ikon"><img src="gambar/tanda-seru.png" alt="" /></div>
+        <span style="color: #e89495">CONTACT US</span></a
+      >
+    </nav>
+
+    <h1 class="pil" id="home">GET TO KNOW OUR WEBSITE</h1>
+
+    <section class="garis">
+      <div class="baris">
+        <div class="kartu-gambar">
+          <img src="gambar/capy-badan.png" alt="Capy" />
+        </div>
+        <div style="flex: 1; min-width: 260px; max-width: 760px">
+          <div class="bubble" style="margin-bottom: 20px">
+            <h2>HAI, FRIENDS!</h2>
+          </div>
+          <div class="bubble">
+            Perkenalkan, nama aku Capy<br />
+            Aku akan menemanimu memahami perasaan, mendengarkan ceritamu, dan
+            membantu menghadapi hari-hari yang mungkin terasa berat.
+          </div>
+        </div>
+        <div class="catatan">
+          Ingat, kamu nggak harus menghadapi semuanya sendirian. Bersama Capy,
+          yuk wujudkan hari esok yang lebih indah!
+        </div>
+      </div>
+
+      <div class="baris">
+        <div style="flex: 1; min-width: 260px; max-width: 760px">
+          <div class="bubble" style="margin-bottom: 20px; text-align: right">
+            Aku adalah seekor kapibara!<br />
+            Kapibara dikenal sebagai salah satu hewan yang tenang dan suka
+            bersosialisasi.
+          </div>
+          <div class="bubble" style="text-align: right">
+            Seperti kapibara, aku ingin membawa ketenangan dan menjadi teman
+            ceritamu!
+          </div>
+        </div>
+        <div>
+          <div class="label">SIAPAKAH AKU?</div>
+          <div class="kartu-gambar" style="margin: 20px auto 0">
+            <img src="gambar/capy-kepala.png" alt="Kepala Capy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="remaja">
+      <h2>MENGAPA MASA REMAJA TERASA BERAT</h2>
+      <p>
+        Masa remaja sering kali digambarkan sebagai masa-masa paling indah dalam
+        hidup. Namun di balik tawa dan pencarian jati diri tersebut, tidak
+        jarang masa ini terasa begitu melelahkan dan penuh tekanan. Tiba-tiba
+        ada banyak ekspektasi yang harus dipenuhi, perubahan emosi yang naik
+        turun, serta rasa ingin diterima di berbagai tempat.
+      </p>
+
+      <div class="tiga">
+        <div>
+          <div class="kartu-gambar">
+            <img src="gambar/akademik.png" alt="Akademik" />
+          </div>
+          <div class="tag">
+            AKADEMIK <img src="gambar/bintang.png" alt="" />
+          </div>
+        </div>
+        <div>
+          <div class="kartu-gambar">
+            <img src="gambar/lingkungan.png" alt="Lingkungan" />
+          </div>
+          <div class="tag">
+            LINGKUNGAN <img src="gambar/bintang.png" alt="" />
+          </div>
+        </div>
+        <div>
+          <div class="kartu-gambar">
+            <img src="gambar/kesehatan.png" alt="Kesehatan" />
+          </div>
+          <div class="tag">
+            KESEHATAN <img src="gambar/bintang.png" alt="" />
+          </div>
+        </div>
+      </div>
+
+      <h2 class="gangguan">GANGGUAN HAL DISEKITAR KITA</h2>
+    </section>
+
+    <img
+      class="tidur"
+      src="gambar/tidur.jpg"
+      alt="Siswa kelelahan di meja belajar"
+    />
+
+    <section class="bantuan" id="chat">
+      <div>
+        <h2>BUTUH BANTUAN SEKARANG?</h2>
+        <p>
+          Maka dari itu temukan fitur yang paling sesuai dengan kebutuhanmu saat
+          ini mulai dari pendampingan akademik, ruang diskusi, hingga aktivitas
+          interaktif.
+        </p>
+      </div>
+      <div>
+        <div class="find">FIND</div>
+        <br />
+        <div class="find">YOUR WAY !</div>
+        <h3 class="explore">EXPLORE WITH CAPY</h3>
+      </div>
+    </section>
+
+    <footer>
+      <a href="#home">HOME</a>
+      <a href="#chat">CHAT WITH CAPY</a>
+      <a href="#interact" id="interact">INTERACT HUB</a>
+      <a href="#contact" id="contact">CONTACT</a>
+    </footer>
+  </body>
+</html>

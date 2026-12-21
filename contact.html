@@ -1,0 +1,554 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920" />
+    <title>Contact - Capy Haven</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Pavanam&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 100px;
+        background: #ebe4c7;
+        font-family: "Pavanam", sans-serif;
+      }
+
+      .board {
+        position: relative;
+        width: 1920px;
+        height: 2917px;
+        margin: 0 auto;
+        background: #ebe4c7;
+        overflow: hidden;
+      }
+
+      /* background */
+      .blur-hijau {
+        position: absolute;
+        left: 118px;
+        top: 1008px;
+        width: 1682px;
+        height: 1760px;
+        background: #c6c6b0;
+        filter: blur(200px);
+      }
+
+      .latar-besar {
+        position: absolute;
+        left: -1px;
+        top: -124px;
+        width: 1920px;
+        height: 4080px;
+        background: url(gambar/contact-09.png) no-repeat center center / cover;
+      }
+
+      .garis-pemisah {
+        position: absolute;
+        left: -268px;
+        top: 815px;
+        width: 2390px;
+        height: 136px;
+        background: #c6c6b0;
+      }
+
+      /* kotak section */
+      .kotak-1,
+      .kotak-2,
+      .kotak-3,
+      .kotak-4 {
+        position: absolute;
+        background: #fff4ea;
+        border-radius: 100px;
+        box-shadow: 4px 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .kotak-1 {
+        left: 394px;
+        top: 1088px;
+        width: 1103px;
+        height: 544px;
+      }
+
+      .kotak-2 {
+        left: 384px;
+        top: 2167px;
+        width: 1122px;
+        height: 379px;
+      }
+
+      .kotak-3 {
+        left: 364px;
+        top: 1718px;
+        width: 562px;
+        height: 352px;
+      }
+
+      .kotak-4 {
+        left: 1017px;
+        top: 1718px;
+        width: 513px;
+        height: 352px;
+      }
+
+      /* gambar-gambar */
+      .capy-duduk {
+        position: absolute;
+        left: 869px;
+        top: 1637px;
+        width: 900px;
+        height: 1926px;
+        background: url(gambar/contact-08.png) no-repeat center center / cover;
+      }
+
+      .form-email {
+        position: absolute;
+        left: 390px;
+        top: 1856px;
+        width: 538px;
+        height: 1151px;
+        background: url(gambar/contact-07.png) no-repeat center center / cover;
+      }
+
+      .alamat-gedung {
+        position: absolute;
+        left: 331px;
+        top: 1382px;
+        width: 544px;
+        height: 1164px;
+        background: url(gambar/contact-06.png) no-repeat center center / cover;
+      }
+
+      .gedung-sekolah {
+        position: absolute;
+        left: 1012px;
+        top: 1457px;
+        width: 440px;
+        height: 941px;
+        background: url(gambar/contact-05.png) no-repeat center center / cover;
+      }
+
+      .member-bg {
+        position: absolute;
+        left: 405px;
+        top: 581px;
+        width: 1112px;
+        height: 2362px;
+        background: url(gambar/contact-04.png) no-repeat center center / cover;
+      }
+
+      .denah-sekolah {
+        position: absolute;
+        left: 1238px;
+        top: 1748px;
+        width: 312px;
+        height: 669px;
+        background: url(gambar/contact-03.png) no-repeat center center / cover;
+      }
+
+      .denah-alamat {
+        position: absolute;
+        left: 620px;
+        top: 1739px;
+        width: 356px;
+        height: 761px;
+        background: url(gambar/contact-02.png) no-repeat center center / cover;
+      }
+
+      /* tombol kecil */
+      .tombol-1,
+      .tombol-2,
+      .tombol-3 {
+        position: absolute;
+        background: #fffafa;
+        border: 5px solid #ece2d9;
+        border-radius: 150px;
+      }
+
+      .tombol-1 {
+        left: 449px;
+        top: 2342px;
+        width: 340px;
+        height: 67px;
+      }
+
+      .tombol-2 {
+        left: 836px;
+        top: 2342px;
+        width: 315px;
+        height: 67px;
+      }
+
+      .tombol-3 {
+        left: 451px;
+        top: 2426px;
+        width: 340px;
+        height: 67px;
+      }
+
+      /* bintang-bintang */
+      .bintang-1,
+      .bintang-2,
+      .bintang-3,
+      .bintang-4,
+      .bintang-5,
+      .bintang-6,
+      .bintang-7,
+      .bintang-8,
+      .bintang-9,
+      .bintang-10,
+      .bintang-11 {
+        position: absolute;
+        width: 272px;
+        height: 272px;
+        background: url(gambar/contact-01.png) no-repeat center center / cover;
+      }
+
+      .bintang-1 {
+        left: -97px;
+        top: 734px;
+      }
+      .bintang-2 {
+        left: 86px;
+        top: 734px;
+      }
+      .bintang-3 {
+        left: 269px;
+        top: 734px;
+      }
+      .bintang-4 {
+        left: 451px;
+        top: 737px;
+      }
+      .bintang-5 {
+        left: 634px;
+        top: 737px;
+      }
+      .bintang-6 {
+        left: 820px;
+        top: 734px;
+      }
+      .bintang-7 {
+        left: 1003px;
+        top: 734px;
+      }
+      .bintang-8 {
+        left: 1186px;
+        top: 734px;
+      }
+      .bintang-9 {
+        left: 1369px;
+        top: 734px;
+      }
+      .bintang-10 {
+        left: 1551px;
+        top: 737px;
+      }
+      .bintang-11 {
+        left: 1734px;
+        top: 737px;
+      }
+
+      /* footer nav di dalam desain */
+      .nav-footer-bg {
+        position: absolute;
+        left: 269px;
+        top: 2685px;
+        width: 1400px;
+        height: 172px;
+        background: #8e9e7c;
+        border-radius: 100px;
+      }
+
+      .nav-footer-link {
+        position: absolute;
+        font-family: "Paytone One", sans-serif;
+        font-size: 30px;
+        color: #eff6e4;
+        text-decoration: none;
+        text-transform: uppercase;
+      }
+
+      .nav-home {
+        left: 380px;
+        top: 2750px;
+      }
+      .nav-chat {
+        left: 628px;
+        top: 2747px;
+      }
+      .nav-hub {
+        left: 1031px;
+        top: 2750px;
+      }
+      .nav-contact {
+        left: 1427px;
+        top: 2750px;
+      }
+
+      .sekat-1,
+      .sekat-2,
+      .sekat-3 {
+        position: absolute;
+        width: 9px;
+        height: 86px;
+        background: #eff6e4;
+      }
+
+      .sekat-1 {
+        left: 543px;
+        top: 2725px;
+      }
+      .sekat-2 {
+        left: 949px;
+        top: 2724px;
+      }
+      .sekat-3 {
+        left: 1322px;
+        top: 2725px;
+      }
+
+      /* teks nama */
+      .teks-nama {
+        position: absolute;
+        font-family: "Paytone One", sans-serif;
+        font-size: 32px;
+        color: #694b2e;
+      }
+
+      .nama-jasmine {
+        left: 491px;
+        top: 1501px;
+      }
+      .nama-andrea {
+        left: 843px;
+        top: 1501px;
+      }
+      .nama-bella {
+        left: 1241px;
+        top: 1509px;
+      }
+
+      /* teks email */
+      .teks-email {
+        position: absolute;
+        font-family: "Pavanam", sans-serif;
+        font-size: 25px;
+        color: #c2a07c;
+      }
+
+      .email-jasmine {
+        left: 474px;
+        top: 1545px;
+      }
+      .email-andrea {
+        left: 825px;
+        top: 1542px;
+      }
+      .email-bella-1 {
+        left: 640px;
+        top: 2353px;
+      }
+      .email-bella-2 {
+        left: 634px;
+        top: 2436px;
+      }
+      .email-bella-3 {
+        left: 1043px;
+        top: 2343px;
+      }
+
+      /* teks alamat & sekolah */
+      .teks-alamat {
+        position: absolute;
+        left: 427px;
+        top: 1855px;
+        width: 357px;
+        font-family: "Paytone One", sans-serif;
+        font-size: 32px;
+        color: #694b2e;
+        line-height: 1.2;
+      }
+
+      .teks-sekolah {
+        position: absolute;
+        left: 1067px;
+        top: 1859px;
+        font-family: "Paytone One", sans-serif;
+        font-size: 32px;
+        color: #694b2e;
+        line-height: 1.2;
+      }
+
+      /* bulat abu-abu */
+      .bulat-abu-1,
+      .bulat-abu-2,
+      .bulat-abu-3 {
+        position: absolute;
+        width: 201px;
+        height: 188px;
+        background: #b1b2b5;
+      }
+
+      .bulat-abu-1 {
+        left: 514px;
+        top: 1291px;
+      }
+      .bulat-abu-2 {
+        left: 862px;
+        top: 1289px;
+      }
+      .bulat-abu-3 {
+        left: 1191px;
+        top: 1279px;
+      }
+
+      /* navigasi bawah */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: 11px;
+        font-weight: normal;
+      }
+
+      .navbar a.active {
+        background: #8e9e7c;
+        color: #fffaf0;
+      }
+      /* navbar bawah: 4 menu dengan ikon */
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+      .navbar a span {
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="board">
+      <!-- background -->
+      <div class="blur-hijau"></div>
+      <div class="latar-besar"></div>
+      <div class="garis-pemisah"></div>
+
+      <!-- kotak section -->
+      <div class="kotak-1"></div>
+      <div class="kotak-2"></div>
+      <div class="kotak-3"></div>
+      <div class="kotak-4"></div>
+
+      <!-- gambar -->
+      <div class="capy-duduk"></div>
+      <div class="form-email"></div>
+      <div class="tombol-1"></div>
+      <div class="tombol-2"></div>
+      <div class="tombol-3"></div>
+      <div class="alamat-gedung"></div>
+      <div class="gedung-sekolah"></div>
+      <div class="member-bg"></div>
+      <div class="denah-sekolah"></div>
+      <div class="denah-alamat"></div>
+
+      <!-- bintang -->
+      <div class="bintang-1"></div>
+      <div class="bintang-2"></div>
+      <div class="bintang-3"></div>
+      <div class="bintang-4"></div>
+      <div class="bintang-5"></div>
+      <div class="bintang-6"></div>
+      <div class="bintang-7"></div>
+      <div class="bintang-8"></div>
+      <div class="bintang-9"></div>
+      <div class="bintang-10"></div>
+      <div class="bintang-11"></div>
+
+      <!-- footer nav di dalam desain -->
+      <div class="nav-footer-bg"></div>
+      <a href="index.html" class="nav-footer-link nav-home">Home</a>
+      <a href="chat.html" class="nav-footer-link nav-chat">chat with capy</a>
+      <a href="hub.html" class="nav-footer-link nav-hub">interact hub</a>
+      <a href="kontak.html" class="nav-footer-link nav-contact">contact</a>
+      <div class="sekat-1"></div>
+      <div class="sekat-2"></div>
+      <div class="sekat-3"></div>
+
+      <!-- teks -->
+      <div class="teks-sekolah">SMA Stella Duce 1<br />Yogyakarta</div>
+      <div class="teks-alamat">
+        Jl. Sabirin No. 1 &amp; 3, Kotabaru, Gondokusuman, Yogyakarta.
+      </div>
+
+      <div class="teks-nama nama-jasmine">Jasmine Zahran</div>
+      <div class="teks-nama nama-andrea">Andrea Renata</div>
+      <div class="teks-nama nama-bella">bella...</div>
+
+      <div class="teks-email email-jasmine">20877_jasmine@smastece1.id</div>
+      <div class="teks-email email-andrea">21070_andrea@smastece1.id</div>
+      <div class="teks-email email-bella-1">@....</div>
+      <div class="teks-email email-bella-2">@....</div>
+      <div class="teks-email email-bella-3">@....</div>
+
+      <!-- bulat abu-abu -->
+      <div class="bulat-abu-1"></div>
+      <div class="bulat-abu-2"></div>
+      <div class="bulat-abu-3"></div>
+    </div>
+
+    <div class="navbar">
+      <a href="index.html#home" class="active"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html" class="active"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
+    </div>
+  </body>
+</html>

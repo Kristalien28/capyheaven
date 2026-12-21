@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us - Capy Haven</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Paytone+One&family=Pavanam&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 100px;
+        font-family: "Paytone One", sans-serif;
+        color: #6b4d2f;
+        background: linear-gradient(
+          90deg,
+          #e4dfbf,
+          #c4c5ae 30%,
+          #c4c5ae 70%,
+          #e4dfbf
+        );
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* hero */
+      .hero {
+        display: block;
+        width: 100%;
+        max-width: 1920px;
+        margin: 0 auto;
+      }
+
+      /* bintang berjalan */
+      .bintang {
+        position: relative;
+        height: 10vw;
+        overflow: hidden;
+        background: #c4c5ae;
+      }
+
+      .bintang::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 200%;
+        height: 100%;
+        background-image: url("gambar/bintang.png");
+        background-repeat: repeat-x;
+        background-position: left center;
+        background-size: auto 100%;
+        animation: bintangBerjalan 30s linear infinite;
+      }
+
+      @keyframes bintangBerjalan {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* isi halaman */
+      .isi {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 50px 20px;
+      }
+
+      .kartu {
+        margin-bottom: 40px;
+        padding: 30px;
+        background: #fdf3e6;
+        border-radius: 80px;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+      }
+
+      .dua {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .dua .kartu {
+        flex: 1;
+        min-width: 280px;
+        position: relative;
+        padding-bottom: 130px;
+      }
+
+      .dua p {
+        margin: 15px 0 0;
+        font-size: 22px;
+        line-height: 1.4;
+      }
+
+      /* peta yang bisa diklik */
+      .dua .peta {
+        position: absolute;
+        right: 25px;
+        bottom: 25px;
+        width: 130px;
+        display: block;
+        cursor: pointer;
+      }
+
+      .dua .peta img {
+        display: block;
+        width: 100%;
+        border-radius: 15px;
+        transition: transform 0.2s;
+      }
+
+      .dua .peta:hover img {
+        transform: scale(1.05);
+      }
+
+      /* member */
+      .member {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        margin-top: 25px;
+        text-align: center;
+      }
+
+      .member .anggota {
+        width: 200px;
+      }
+
+      /* foto bulat */
+      .foto {
+        width: 200px;
+        height: 200px;
+        margin: 0 auto 15px;
+        background: #adafb4;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+        border: 5px solid #fff;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+      }
+
+      .member b {
+        display: block;
+        font-size: 22px;
+        font-weight: normal;
+      }
+
+      .member span {
+        font-family: "Pavanam", sans-serif;
+        font-size: 16px;
+        color: #c2a89a;
+        word-break: break-all;
+      }
+
+      /* form */
+      .kontak {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .kontak form {
+        flex: 1;
+        min-width: 260px;
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        max-width: 520px;
+      }
+
+      .kontak input,
+      .kontak textarea {
+        width: 100%;
+        padding: 14px 25px;
+        background: #fdfafa;
+        border: 4px solid #ece2d9;
+        border-radius: 40px;
+        font-family: "Pavanam", sans-serif;
+        font-size: 18px;
+        outline: none;
+      }
+
+      .kontak textarea {
+        height: 120px;
+        resize: none;
+      }
+
+      .tombol-kirim {
+        padding: 12px 35px;
+        background: #8e9e7e;
+        color: #fffaf0;
+        border: none;
+        border-radius: 40px;
+        font-family: "Paytone One", sans-serif;
+        font-size: 18px;
+        cursor: pointer;
+        align-self: flex-start;
+      }
+
+      .tombol-kirim:hover {
+        background: #7a8a6a;
+      }
+
+      /* navbar bawah */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
+      }
+
+      /* buat HP */
+      @media (max-width: 700px) {
+        .bintang {
+          height: 15vw;
+        }
+
+        .kartu {
+          padding: 20px;
+          border-radius: 40px;
+        }
+
+        .dua p {
+          font-size: 18px;
+        }
+
+        .member .anggota,
+        .foto {
+          width: 130px;
+        }
+
+        .foto {
+          height: 130px;
+        }
+
+        .navbar a {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <img
+      class="hero"
+      src="gambar/kontak-hero.jpg"
+      alt="Contact Us - Let's stay connected!"
+    />
+    <div class="bintang"></div>
+
+    <div class="isi">
+      <div class="kartu">
+        <img
+          src="gambar/k-member.png"
+          alt="Our Member - Meet the amazing people behind"
+          style="width: 800px; max-width: 100%"
+        />
+        <div class="member">
+          <div class="anggota">
+            <img
+              class="foto"
+              src="https://lh3.googleusercontent.com/d/1v6XrK0Ww5u3YSPtCqw_dr1hcdQwSFBon"
+              alt="Jasmine Zahran"
+            />
+            <b>Jasmine Zahran</b>
+            <span>20877_jasmine@smastece1.id</span>
+          </div>
+          <div class="anggota">
+            <img
+              class="foto"
+              src="https://lh3.googleusercontent.com/d/1l-YmHYTfjvnm0bAGBcDEWIg5XjCPRjvQ"
+              alt="Andrea Renata"
+            />
+            <b>Andrea Renata</b>
+            <span>21070_andrea@smastece1.id</span>
+          </div>
+          <div class="anggota">
+            <img
+              class="foto"
+              src="https://lh3.googleusercontent.com/d/1oPXvCfYZkyVd-JXpWEqAmag37d5Q256X"
+              alt="Bella"
+            />
+            <b>Bella Winola</b>
+            <span>20991_ophelia@smastece1.id</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dua">
+        <div class="kartu">
+          <img
+            src="gambar/k-alamat.png"
+            alt="Our Address"
+            style="width: 360px; max-width: 100%"
+          />
+          <p>Jl. Sabirin No. 1 &amp; 3, Kotabaru, Gondokusuman, Yogyakarta.</p>
+          <a
+            class="peta"
+            href="https://maps.app.goo.gl/B9xsDwiwqnVw4h6J8"
+            target="_blank"
+            title="Buka di Google Maps"
+          >
+            <img src="gambar/k-peta-alamat.png" alt="Peta alamat" />
+          </a>
+        </div>
+        <div class="kartu">
+          <img
+            src="gambar/k-sekolah.png"
+            alt="Our School"
+            style="width: 360px; max-width: 100%"
+          />
+          <p>SMA Stella Duce 1<br />Yogyakarta</p>
+          <a
+            class="peta"
+            href="https://maps.app.goo.gl/B9xsDwiwqnVw4h6J8"
+            target="_blank"
+            title="Buka di Google Maps"
+          >
+            <img src="gambar/k-peta-sekolah.png" alt="Peta sekolah" />
+          </a>
+        </div>
+      </div>
+
+      <div class="kartu kontak">
+        <div style="flex: 1; min-width: 260px">
+          <img
+            src="gambar/k-kontak.png"
+            alt="Contact Us"
+            style="width: 300px; max-width: 100%; margin-bottom: 20px"
+          />
+          <form onsubmit="kirimPesan(event)">
+            <input type="text" placeholder="Nama" required />
+            <input type="email" placeholder="Email" required />
+            <textarea placeholder="Pesan" required></textarea>
+            <button type="submit" class="tombol-kirim">Kirim</button>
+          </form>
+        </div>
+        <img
+          src="gambar/k-capy-surat.png"
+          alt="Capy membawa surat"
+          style="width: 200px"
+        />
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <a href="index.html">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html">INTERACT HUB</a>
+      <a href="kontak.html" class="active">CONTACT US</a>
+    </footer>
+
+    <div class="navbar">
+      <a href="index.html"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html" class="active"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
+    </div>
+
+    <script>
+      function kirimPesan(e) {
+        e.preventDefault();
+        alert("Pesan kamu sudah terkirim ke Capy!");
+        e.target.reset();
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Today's Little Challenge</title>
+
+    <!-- Font dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=ABeeZee&family=Jua&family=League+Spartan:wght@400;700&family=Paytone+One&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* Pengaturan dasar */
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 100px;
+        background-color: white;
+        font-family: "Jua", Arial, sans-serif;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      /* Header */
+      .header {
+        background-color: #dde7be;
+        padding: 8px 20px;
+      }
+
+      .logo {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 36px;
+        color: #a4ad74;
+        text-decoration: none;
+      }
+
+      .logo img {
+        width: 60px;
+      }
+
+      /* Kotak challenge */
+      .container {
+        width: 92%;
+        max-width: 1000px;
+        margin: 24px auto;
+      }
+
+      .challenge {
+        background-color: #fffcea;
+        border: 4px solid #f2eedc;
+        border-radius: 40px;
+        padding: 48px 9% 30px;
+      }
+
+      .judul {
+        position: relative;
+        text-align: center;
+        background-color: #fffef7;
+        border-radius: 50px;
+        padding: 12px 42px;
+      }
+
+      .judul h1 {
+        margin: 0;
+        color: #b09a00;
+        font-size: 45px;
+        font-weight: normal;
+      }
+
+      .capy-kiri,
+      .capy-kanan {
+        position: absolute;
+        width: 62px;
+      }
+
+      .capy-kiri {
+        left: -16px;
+        top: -23px;
+        transform: rotate(-38deg);
+      }
+
+      .capy-kanan {
+        right: -16px;
+        bottom: -14px;
+        transform: rotate(18deg);
+      }
+
+      .deskripsi {
+        color: #858900;
+        font-size: 22px;
+        margin: 18px 0;
+      }
+
+      /* Bagian progress */
+      .progress-info {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin: 22px 0 12px;
+      }
+
+      .progress-info h2 {
+        margin: 0;
+        font-size: 27px;
+        color: #9e8806;
+        font-weight: normal;
+      }
+
+      #jumlah {
+        font-family: "ABeeZee", Arial, sans-serif;
+        background-color: #dfffdd;
+        color: #398746;
+        font-size: 19px;
+        padding: 8px 15px;
+        border-radius: 30px;
+        white-space: nowrap;
+      }
+
+      progress {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 25px;
+        border: none;
+        border-radius: 30px;
+        overflow: hidden;
+        background-color: white;
+        color: #82ffa5;
+      }
+
+      progress::-webkit-progress-bar {
+        background-color: white;
+      }
+
+      progress::-webkit-progress-value {
+        background-color: #82ffa5;
+        border-radius: 30px;
+      }
+
+      progress::-moz-progress-bar {
+        background-color: #82ffa5;
+        border-radius: 30px;
+      }
+
+      /* Daftar aktivitas */
+      .daftar {
+        margin-top: 22px;
+      }
+
+      .aktivitas {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        min-height: 65px;
+        color: #75ad3d;
+        font-size: 30px;
+        cursor: pointer;
+      }
+
+      .aktivitas input {
+        appearance: none;
+        width: 38px;
+        height: 38px;
+        flex-shrink: 0;
+        margin: 0;
+        border: 1px solid #777;
+        border-radius: 50%;
+        background-color: white;
+        cursor: pointer;
+      }
+
+      .aktivitas input:checked {
+        background-color: #8bcf47;
+        border-color: #6eaa32;
+      }
+
+      .aktivitas input:checked + span {
+        text-decoration: line-through;
+        color: #557a34;
+      }
+
+      .aktivitas input:checked::after {
+        content: "✓";
+        display: block;
+        text-align: center;
+        font-size: 26px;
+        line-height: 36px;
+        color: white;
+      }
+
+      .aktivitas input:focus-visible {
+        outline: 3px solid #8bcf47;
+        outline-offset: 3px;
+      }
+
+      .tombol-reset {
+        display: block;
+        margin: 24px auto 0;
+        padding: 15px 30px;
+        border: none;
+        border-radius: 40px;
+        background-color: white;
+        color: #a48e08;
+        font-family: "League Spartan", Arial, sans-serif;
+        font-size: 28px;
+        cursor: pointer;
+      }
+
+      .tombol-reset:hover {
+        background-color: #f6f0d1;
+      }
+
+      /* navbar bawah (sama dengan halaman Interactive Hub) */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* Footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
+      }
+
+      /* Tampilan tablet */
+      @media (max-width: 768px) {
+        .challenge {
+          padding: 35px 7% 25px;
+          border-radius: 28px;
+        }
+
+        .judul h1 {
+          font-size: 34px;
+        }
+
+        .aktivitas {
+          font-size: 24px;
+        }
+      }
+
+      /* Tampilan HP */
+      @media (max-width: 480px) {
+        .header {
+          padding: 6px 14px;
+        }
+
+        .logo img {
+          width: 46px;
+        }
+
+        .logo {
+          font-size: 28px;
+        }
+
+        .container {
+          width: 94%;
+          margin: 16px auto;
+        }
+
+        .challenge {
+          border-radius: 22px;
+          padding: 30px 18px 24px;
+        }
+
+        .judul {
+          padding: 10px 20px;
+        }
+
+        .judul h1 {
+          font-size: 27px;
+        }
+
+        .capy-kiri,
+        .capy-kanan {
+          width: 38px;
+        }
+
+        .capy-kiri {
+          top: -15px;
+          left: -8px;
+        }
+
+        .capy-kanan {
+          right: -8px;
+          bottom: -12px;
+        }
+
+        .deskripsi {
+          font-size: 17px;
+        }
+
+        .progress-info h2 {
+          font-size: 20px;
+        }
+
+        #jumlah {
+          font-size: 13px;
+          padding: 7px 10px;
+        }
+
+        progress {
+          height: 17px;
+        }
+
+        .aktivitas {
+          font-size: 20px;
+          min-height: 55px;
+          gap: 10px;
+        }
+
+        .aktivitas input {
+          width: 28px;
+          height: 28px;
+        }
+
+        .aktivitas input:checked::after {
+          font-size: 19px;
+          line-height: 26px;
+        }
+
+        .tombol-reset {
+          font-size: 21px;
+          padding: 12px 20px;
+        }
+
+        .navbar a {
+          font-size: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body id="home">
+    <!-- Bagian atas -->
+    <header class="header">
+      <a class="logo" href="hub.html" aria-label="Kembali ke Interactive Hub">
+        <img src="gambar/bintang.png" alt="Kembali ke Interactive Hub" />
+        <span>&gt;</span>
+      </a>
+    </header>
+
+    <!-- Bagian utama -->
+    <main class="container" id="challenge">
+      <section class="challenge">
+        <div class="judul">
+          <img class="capy-kiri" src="gambar/capy-kepala.png" alt="" />
+          <h1>Today's Little Challenge</h1>
+          <img class="capy-kanan" src="gambar/capy-kepala.png" alt="" />
+        </div>
+
+        <p class="deskripsi">
+          Complete these little activities at your own pace!
+        </p>
+
+        <div class="progress-info">
+          <h2>Your progress</h2>
+          <span id="jumlah" aria-live="polite">0/6 completed</span>
+        </div>
+        <progress
+          id="progress"
+          value="0"
+          max="6"
+          aria-label="Challenge progress"
+        ></progress>
+
+        <form class="daftar" id="daftar">
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Drink a glass of water</span>
+          </label>
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Listen to your favorite song</span>
+          </label>
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Tidy up your desk</span>
+          </label>
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Spend time outside</span>
+          </label>
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Draw something creative</span>
+          </label>
+          <label class="aktivitas">
+            <input type="checkbox" />
+            <span>Read a few pages of a book</span>
+          </label>
+
+          <button class="tombol-reset" type="reset">Reset Challenges</button>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a href="index.html">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html" class="active">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
+    <!-- Navbar bawah, sama dengan halaman Interactive Hub -->
+    <nav class="navbar" aria-label="Main menu">
+      <a href="index.html"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html" class="active"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
+    </nav>
+
+    <!-- JavaScript untuk menghitung jumlah checklist -->
+    <script>
+      const daftar = document.getElementById("daftar");
+      const checkbox = daftar.querySelectorAll("input");
+      const jumlah = document.getElementById("jumlah");
+      const progress = document.getElementById("progress");
+      const total = checkbox.length;
+
+      function hitungProgress() {
+        let selesai = 0;
+
+        for (let i = 0; i < checkbox.length; i++) {
+          if (checkbox[i].checked) {
+            selesai++;
+          }
+        }
+
+        jumlah.textContent = selesai + "/" + total + " completed";
+        progress.value = selesai;
+      }
+
+      daftar.addEventListener("change", hitungProgress);
+
+      daftar.addEventListener("reset", function () {
+        jumlah.textContent = "0/" + total + " completed";
+        progress.value = 0;
+      });
+
+      hitungProgress();
+    </script>
+  </body>
+</html>

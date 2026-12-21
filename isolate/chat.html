@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chat with Capy - Capy Haven</title>
+  <style>
+    body { margin: 0; background: #ece8cd; }
+    .halaman { max-width: 1920px; margin: 0 auto; }
+    img { display: block; width: 100%; height: auto; }
+
+    /* gambar disusun ke bawah, sedikit tumpang tindih seperti desain asli */
+    .perasaan { position: relative; margin-top: -1.4%; }
+    .tanya { margin-top: -0.6%; }
+    .ingat { margin-top: -1.5%; }
+
+    /* wajah mood ditaruh di atas gambar pakai persen supaya ikut mengecil */
+    .perasaan .mood { position: absolute; }
+    .happy   { left: 11.4%; top: 19%; width: 30.3%; }
+    .calm    { left: 39.45%; top: 20.3%; width: 28.6%; }
+    .anxious { left: 64.9%; top: 20.2%; width: 28.2%; }
+    .sad     { left: 14.4%; top: 55.8%; width: 24.6%; }
+    .tired   { left: 40%;   top: 56.5%; width: 27.1%; }
+    .other   { left: 65.45%; top: 58.55%; width: 27.5%; }
+  </style>
+</head>
+<body>
+  <div class="halaman">
+    <img src="gambar/chat-judul.jpg" alt="Let's Talk, Capy! Chat with Capy">
+
+    <div class="perasaan">
+      <!--  -->
+      <img src="gambar/chat-perasaan.jpg" alt="How are you feeling today?">
+      <img class="mood happy"   src="gambar/mood-happy.png"   alt="Happy">
+      <img class="mood calm"    src="gambar/mood-calm.png"    alt="Calm">
+      <img class="mood anxious" src="gambar/mood-anxious.png" alt="Anxious">
+      <img class="mood sad"     src="gambar/mood-sad.png"     alt="Sad">
+      <img class="mood tired"   src="gambar/mood-tired.png"   alt="Tired">
+      <img class="mood other"   src="gambar/mood-other.png"   alt="Other">
+    </div>
+
+    <img class="tanya" src="gambar/chat-tanya.jpg" alt="Have a question for Capy? Ask anything, big or small!">
+    <img class="ingat" src="gambar/chat-ingat.jpg" alt="Remember: You're enough, just as you are.">
+  </div>
+</body>
+</html>

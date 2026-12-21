@@ -1,0 +1,884 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Capy Haven</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Paytone+One&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding-bottom: 100px;
+        font-family: "Paytone One", sans-serif;
+        background: #fdf5e8;
+        color: #9e817c;
+        text-align: center;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+
+      a {
+        text-decoration: underline;
+      }
+
+      /* header */
+      header {
+        background: url(gambar/hero.jpg) center bottom / cover;
+        padding: 30px 5% 160px;
+        text-align: left;
+      }
+
+      header img {
+        display: block;
+      }
+
+      .logo {
+        width: 40%;
+        min-width: 180px;
+      }
+
+      .tagline {
+        width: 30%;
+        min-width: 140px;
+        margin: 10px 0 0 5%;
+      }
+
+      /* judul pil */
+      .judul-pil {
+        display: inline-block;
+        max-width: 90%;
+        margin: 40px 0;
+        padding: 20px 40px;
+        background: #ffeacf;
+        border: 8px dotted #d9b8a0;
+        border-radius: 80px;
+        color: #fff;
+        font-size: 50px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      /* bagian bergaris hijau */
+      .bagian-garis {
+        padding: 30px 5%;
+        background: repeating-linear-gradient(
+          #fcf3e6 0 60px,
+          #dce5bc 60px 120px
+        );
+      }
+
+      .baris {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 25px;
+        margin-bottom: 40px;
+      }
+
+      .kolom {
+        flex: 1;
+        min-width: 260px;
+        max-width: 760px;
+      }
+
+      .kartu-gambar {
+        width: 280px;
+        padding: 20px;
+        background: #fff3d6;
+        border-radius: 20px;
+        box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+      }
+
+      .kartu-gambar img {
+        width: 100%;
+      }
+
+      .bubble {
+        padding: 25px 30px;
+        background: #fff;
+        border-radius: 30px;
+        font-size: 22px;
+        text-align: left;
+        line-height: 1.5;
+      }
+
+      .bubble h2 {
+        margin: 0;
+        color: #e8a09a;
+        font-size: 40px;
+      }
+
+      .catatan {
+        max-width: 330px;
+        padding: 20px;
+        background: #fff;
+        border: 3px dashed #6b4d3f;
+        border-radius: 30px;
+        color: #d1c388;
+        font-size: 17px;
+      }
+
+      .label {
+        padding: 10px 40px;
+        background: #ffeacf;
+        border: 6px dotted #d9b8a0;
+        border-radius: 40px;
+        color: #7a6560;
+        font-size: 30px;
+      }
+
+      /* mengapa remaja berat */
+      .remaja {
+        padding: 40px 5%;
+        background: linear-gradient(#fdf5e8, #ffeedd);
+      }
+
+      .remaja h2 {
+        margin: 0 0 20px;
+        color: #eefaff;
+        font-size: 48px;
+        text-shadow: 3px 3px 0 #9ec6d8;
+      }
+
+      .remaja p {
+        max-width: 1000px;
+        margin: 0 auto 40px;
+        padding: 30px;
+        background: #fffaf6;
+        border-radius: 60px;
+        font-size: 22px;
+        line-height: 1.5;
+      }
+
+      .tiga {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 40px;
+      }
+
+      .tiga .kartu-gambar {
+        width: 220px;
+        height: 220px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #fffaf6;
+      }
+
+      .tiga .kartu-gambar img {
+        width: auto;
+        max-height: 100%;
+      }
+
+      .tag {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 20px;
+        padding: 10px 20px;
+        background: #dce5bc;
+        border-radius: 40px;
+        color: #fff;
+        font-size: 24px;
+      }
+
+      .tag img {
+        width: 40px;
+      }
+
+      .gangguan {
+        display: inline-block;
+        max-width: 90%;
+        margin-top: 50px;
+        padding: 30px 60px;
+        background: #e6f6ff;
+        border: 8px solid #c3e3f2;
+        border-radius: 80px;
+        color: #fff;
+        font-size: 56px;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.4);
+      }
+
+      /* gambar tidur + bubble */
+      .area-tidur {
+        position: relative;
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      .tidur {
+        display: block;
+        width: 100%;
+      }
+      .klik-baca {
+        position: absolute;
+        left: 4%;
+        top: 14%;
+        transform: rotate(-10deg);
+        color: #fff;
+        font-size: clamp(12px, 2.2vw, 22px);
+        text-shadow:
+          1px 1px 0 #b79a88,
+          -1px 1px 0 #b79a88,
+          1px -1px 0 #b79a88,
+          -1px -1px 0 #b79a88,
+          3px 3px 4px rgba(0, 0, 0, 0.3);
+        pointer-events: none;
+      }
+      .titik {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        padding: 0;
+        transform: translate(-50%, -50%);
+        background: #fff;
+        border: 6px solid #e8a09a;
+        border-radius: 50%;
+        box-shadow: 3px 3px 5px rgba(0, 0, 0, 0.25);
+        cursor: pointer;
+      }
+      .titik:hover,
+      .titik.aktif {
+        transform: translate(-50%, -50%) scale(1.2);
+      }
+      .titik.aktif {
+        background: #e8a09a;
+        border-color: #fff;
+      }
+      .titik-1 {
+        left: 34%;
+        top: 17%;
+      } /* TWS */
+      .titik-2 {
+        left: 41.4%;
+        top: 44%;
+      } /* orang */
+      .titik-3 {
+        left: 67%;
+        top: 22%;
+      } /* kertas */
+      .titik-4 {
+        left: 82%;
+        top: 25.5%;
+      } /* HP */
+      .titik-5 {
+        left: 90%;
+        top: 55%;
+      } /* kertas remas */
+
+      .bubble-titik {
+        position: absolute;
+        z-index: 5;
+        display: none;
+        width: min(440px, calc(100% - 20px));
+        padding: 25px 30px;
+        background: #fff;
+        border-radius: 40px;
+        box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+        color: #000;
+        text-align: left;
+        text-transform: uppercase;
+        font-size: 17px;
+        line-height: 1.4;
+        scroll-margin-bottom: 100px;
+      }
+      .bubble-titik.tampil {
+        display: block;
+      }
+      .bubble-titik::before {
+        content: "";
+        position: absolute;
+        top: -22px;
+        left: var(--ekor);
+        transform: translateX(-50%);
+        border: solid transparent;
+        border-width: 0 18px 23px;
+        border-bottom-color: #fff;
+      }
+      .isi-teks {
+        display: none;
+      }
+
+      /* butuh bantuan */
+      .bantuan {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 30px;
+        padding: 40px 5%;
+        background: #fff4e8;
+      }
+
+      .bantuan > div {
+        flex: 1;
+        min-width: 280px;
+      }
+
+      .bantuan h2 {
+        margin: 0 0 20px;
+        color: #c6c6b0;
+        font-size: 48px;
+        text-shadow: 2px 2px 0 #9a9a80;
+      }
+
+      .bantuan p {
+        max-width: 520px;
+        margin: 0 auto;
+        padding: 25px;
+        background: #b6bba2;
+        border-radius: 50px;
+        color: #fff8e8;
+        font-size: 22px;
+        line-height: 1.4;
+      }
+
+      .find {
+        display: inline-block;
+        margin: 0 0 10px;
+        padding: 10px 40px;
+        background: #fff;
+        border-radius: 40px;
+        color: #fff8e8;
+        font-size: 48px;
+        text-shadow: 2px 2px 0 #b0b090;
+      }
+
+      .explore {
+        margin: 10px 0 0;
+        color: #c27b7b;
+        font-size: 44px;
+      }
+
+      /* navbar bawah: 4 menu dengan ikon */
+      .navbar {
+        position: fixed;
+        bottom: 12px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 700px;
+        display: flex;
+        padding: 10px;
+        background: #fffaf0;
+        border: 1px solid #ccd1c0;
+        border-radius: 20px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        z-index: 10;
+      }
+
+      .navbar a {
+        flex: 1;
+        text-align: center;
+        padding: 6px 0;
+        border-radius: 12px;
+        color: #7b8065;
+        text-decoration: none;
+        font-family: Arial, sans-serif;
+        font-size: 15px;
+        font-weight: bold;
+      }
+
+      .navbar a img {
+        display: block;
+        width: 32px;
+        height: 32px;
+        margin: 0 auto 2px;
+        object-fit: contain;
+      }
+
+      .navbar a span {
+        display: block;
+        font-size: clamp(10px, 2.8vw, 13px);
+        font-weight: bold;
+      }
+
+      .navbar a.active {
+        background: #dce5bc;
+        color: #5f6650;
+      }
+
+      /* footer */
+      .site-footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px 40px;
+        width: 90%;
+        max-width: 900px;
+        margin: 40px auto 20px;
+        padding: 25px 35px;
+        background: #8e9e7e;
+        border-radius: 60px;
+      }
+
+      .site-footer a {
+        color: #effae4;
+        font-family: "Paytone One", Arial, sans-serif;
+        font-size: 18px;
+        text-decoration: none;
+      }
+
+      .site-footer a:hover,
+      .site-footer a.active {
+        text-decoration: underline;
+      }
+
+      /* buat HP */
+      @media (max-width: 700px) {
+        .judul-pil {
+          font-size: 28px;
+          padding: 15px 20px;
+          border-width: 5px;
+        }
+
+        .remaja h2,
+        .bantuan h2 {
+          font-size: 30px;
+        }
+
+        .bubble,
+        .remaja p,
+        .bantuan p {
+          font-size: 17px;
+        }
+
+        .bubble h2 {
+          font-size: 30px;
+        }
+
+        .gangguan {
+          font-size: 30px;
+          padding: 20px 25px;
+        }
+
+        .find {
+          font-size: 32px;
+        }
+
+        .explore {
+          font-size: 28px;
+        }
+
+        header {
+          padding-bottom: 100px;
+        }
+
+        .navbar a {
+          font-size: 12px;
+        }
+
+        .titik {
+          width: 20px;
+          height: 20px;
+          border-width: 4px;
+        }
+        .bubble-titik {
+          position: absolute;
+          z-index: 5;
+          display: none;
+          width: min(290px, calc(100% - 20px));
+          padding: 20px;
+          background: #fff;
+          border-radius: 28px;
+          box-shadow: 4px 4px 8px rgba(0, 0, 0, 0.2);
+          color: #000;
+          text-align: left;
+          text-transform: uppercase;
+          font-size: 15px;
+          line-height: 1.3;
+          scroll-margin-bottom: 100px;
+        }
+
+        .jawaban {
+          font-size: 16px;
+          padding: 18px 20px;
+          margin: 15px 10px 0;
+        }
+      }
+      /* ===== section atas ===== */
+      header {
+        position: relative;
+        aspect-ratio: 4 / 1;
+        min-height: 130px;
+        padding: 3% 0 0 8%;
+        background: url(gambar/hero.jpg) 65% bottom / cover;
+      }
+      header::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 25%;
+        background: linear-gradient(transparent, #fdf5e8);
+      }
+      .logo {
+        width: 30%;
+        min-width: 130px;
+      }
+      .tagline {
+        width: 23%;
+        min-width: 100px;
+        margin: 1% 0 0 3.5%;
+      }
+
+      .pembuka {
+        position: relative;
+        padding: 10px 15px 25px;
+        background: linear-gradient(#fdf5e8 45%, #dce5bc);
+      }
+      .menu-atas {
+        display: flex;
+        justify-content: center;
+        gap: clamp(14px, 5vw, 55px);
+      }
+      .menu-atas a {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+        font-size: clamp(10px, 1.7vw, 16px);
+      }
+      .menu-atas span {
+        display: grid;
+        place-items: center;
+        width: clamp(48px, 7vw, 72px);
+        aspect-ratio: 1;
+        background: #fff8e8;
+        border-radius: 50%;
+        box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.15);
+      }
+      .menu-atas img {
+        width: 65%;
+      }
+      .pembuka .judul-pil {
+        margin: 30px 0 0;
+        font-size: clamp(20px, 4.3vw, 48px);
+      }
+      .hias {
+        position: absolute;
+        width: clamp(30px, 6vw, 60px);
+      }
+      .hias-kiri {
+        left: 4%;
+        bottom: 25px;
+      }
+      .hias-kanan {
+        right: 5%;
+        top: 30px;
+      }
+
+      /* ===== section bawah ===== */
+      .gangguan-area {
+        padding-bottom: 50px;
+        background: linear-gradient(transparent 60px, #ffecd9 60px);
+      }
+      .gangguan-area .gangguan {
+        position: relative;
+        margin: 0 auto 24px;
+        padding: 18px 50px;
+        border-width: 6px;
+        font-size: clamp(22px, 4.3vw, 48px);
+        line-height: 1.3;
+      }
+      .area-tidur {
+        max-width: 1100px;
+      }
+      /* gambar tidur selebar layar */
+      .area-tidur {
+        max-width: none;
+        width: 100%;
+      }
+
+      /* rectangle penutup bagian bawah gambar */
+      .area-tidur::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 8%;
+        background: #ffecd9;
+        pointer-events: none;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img class="logo" src="gambar/logo.png" alt="Capy Haven" />
+      <img
+        class="tagline"
+        src="gambar/tagline.png"
+        alt="A little space to breathe, feel, and grow."
+      />
+    </header>
+
+    <div class="pembuka">
+      <nav class="menu-atas">
+        <a href="index.html" style="color: #e9c86a"
+          ><span><img src="gambar/ikon-home.png" alt="" /></span>HOME</a
+        >
+        <a href="chat.html" style="color: #bd9878"
+          ><span><img src="gambar/ikon-chat.png" alt="" /></span>CHAT WITH
+          CAPY</a
+        >
+        <a href="hub.html" style="color: #9bbbd6"
+          ><span><img src="gambar/ikon-hub.png" alt="" /></span>INTERACT HUB</a
+        >
+        <a href="kontak.html" style="color: #e88f89"
+          ><span><img src="gambar/ikon-contact.png" alt="" /></span>CONTACT
+          US</a
+        >
+      </nav>
+      <img class="hias hias-kanan" src="gambar/bintang.png" alt="" />
+      <h1 class="judul-pil" id="home">GET TO KNOW OUR WEBSITE</h1>
+      <img class="hias hias-kiri" src="gambar/bintang.png" alt="" />
+    </div>
+
+    <div class="bagian-garis">
+      <div class="baris">
+        <div class="kartu-gambar">
+          <img src="gambar/capy-badan.png" alt="Capy" />
+        </div>
+        <div class="kolom">
+          <div class="bubble" style="margin-bottom: 20px">
+            <h2>HAI, FRIENDS!</h2>
+          </div>
+          <div class="bubble">
+            Perkenalkan, nama aku Capy<br />
+            Aku akan menemanimu memahami perasaan, mendengarkan ceritamu, dan
+            membantu menghadapi hari-hari yang mungkin terasa berat.
+          </div>
+        </div>
+        <div class="catatan">
+          Ingat, kamu nggak harus menghadapi semuanya sendirian. Bersama Capy,
+          yuk wujudkan hari esok yang lebih indah!
+        </div>
+      </div>
+
+      <div class="baris">
+        <div class="kolom">
+          <div class="bubble" style="margin-bottom: 20px; text-align: right">
+            Aku adalah seekor kapibara!<br />
+            Kapibara dikenal sebagai salah satu hewan yang tenang dan suka
+            bersosialisasi.
+          </div>
+          <div class="bubble" style="text-align: right">
+            Seperti kapibara, aku ingin membawa ketenangan dan menjadi teman
+            ceritamu!
+          </div>
+        </div>
+        <div>
+          <div class="label">SIAPAKAH AKU?</div>
+          <div class="kartu-gambar" style="margin: 20px auto 0">
+            <img src="gambar/capy-kepala.png" alt="Kepala Capy" />
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="remaja">
+      <h2>MENGAPA MASA REMAJA TERASA BERAT</h2>
+      <p>
+        Masa remaja sering kali digambarkan sebagai masa-masa paling indah dalam
+        hidup. Namun di balik tawa dan pencarian jati diri tersebut, tidak
+        jarang masa ini terasa begitu melelahkan dan penuh tekanan. Tiba-tiba
+        ada banyak ekspektasi yang harus dipenuhi, perubahan emosi yang naik
+        turun, serta rasa ingin diterima di berbagai tempat.
+      </p>
+
+      <div class="tiga">
+        <a class="topik" href="akademik.html">
+          <div class="kartu-gambar">
+            <img src="gambar/akademik.png" alt="" />
+          </div>
+          <div class="tag">
+            AKADEMIK <img src="gambar/bintang.png" alt="" />
+          </div>
+        </a>
+        <a class="topik" href="lingkungan.html">
+          <div class="kartu-gambar">
+            <img src="gambar/lingkungan.png" alt="" />
+          </div>
+          <div class="tag">
+            LINGKUNGAN <img src="gambar/bintang.png" alt="" />
+          </div>
+        </a>
+        <a class="topik" href="kesehatan.html">
+          <div class="kartu-gambar">
+            <img src="gambar/kesehatan.png" alt="" />
+          </div>
+          <div class="tag">
+            KESEHATAN <img src="gambar/bintang.png" alt="" />
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="gangguan-area" id="gangguan">
+      <h2 class="gangguan">GANGGUAN HAL<br />DI SEKITAR KITA</h2>
+      <!-- GAMBAR TIDUR + TITIK INTERAKTIF -->
+      <div class="area-tidur">
+        <img
+          class="tidur"
+          src="gambar/tidur.jpg"
+          alt="Siswa kelelahan di meja belajar"
+        />
+        <div class="klik-baca">CLICK TO READ</div>
+
+        <button
+          type="button"
+          class="titik titik-1"
+          data-teks="teks-1"
+          aria-label="TWS"
+        ></button>
+        <button
+          type="button"
+          class="titik titik-2"
+          data-teks="teks-2"
+          aria-label="orang"
+        ></button>
+        <button
+          type="button"
+          class="titik titik-3"
+          data-teks="teks-3"
+          aria-label="kertas"
+        ></button>
+        <button
+          type="button"
+          class="titik titik-4"
+          data-teks="teks-4"
+          aria-label="HP"
+        ></button>
+        <button
+          type="button"
+          class="titik titik-5"
+          data-teks="teks-5"
+          aria-label="kertas remas"
+        ></button>
+
+        <div class="bubble-titik" id="bubble-titik" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- TULIS TEKSMU DI SINI -->
+   <div class="isi-teks" id="teks-1">Suara Bising Dari Lingkungan Atau Lagu Yang Terlalu Ramai Justru Bisa Mengganggu Alur Berpikir Saat Mengerjakan Tugas.</div>
+   <div class="isi-teks" id="teks-2">
+     Pikiran yang penuh kekhawatiran atau kurang istirahat menjadi gangguan
+     dari dalam diri yang menghambat fokus.
+   </div>
+   <div class="isi-teks" id="teks-3">Catatan Yang Berantakan Dan Daftar Tugas Tanpa Prioritas Bikin Kepala Cepat Pusing Sebelum Mulai Belajar.</div>
+   <div class="isi-teks" id="teks-4">Terus-Terusan Cek Chat Atau Scroll Media Sosial Bikin Konsentrasi Pecah Dan Waktu Belajar Habis Tanpa Terasa.</div>
+   <div class="isi-teks" id="teks-5">Hal-Hal Sepele Seperti Kertas Bekas Yang Mengganggu Atau Meja Yang Berantakan Diam-Diam Bisa Memicu Rasa Tidak Nyaman Dan Memecah Fokus.</div>
+   
+
+    <div class="bantuan" id="chat">
+      <div>
+        <h2>BUTUH BANTUAN SEKARANG?</h2>
+        <p>
+          Maka dari itu temukan fitur yang paling sesuai dengan kebutuhanmu saat
+          ini mulai dari pendampingan akademik, ruang diskusi, hingga aktivitas
+          interaktif.
+        </p>
+      </div>
+      <div>
+        <div class="find">FIND</div>
+        <br />
+        <div class="find">YOUR WAY !</div>
+        <h3 class="explore">EXPLORE WITH CAPY</h3>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <a href="index.html" class="active">HOME</a>
+      <a href="chat.html">CHAT WITH CAPY</a>
+      <a href="hub.html">INTERACT HUB</a>
+      <a href="kontak.html">CONTACT US</a>
+    </footer>
+
+    <div class="navbar">
+      <a href="index.html" class="active"
+        ><img src="gambar/ikon-home.png" alt="" /><span>Home</span></a
+      >
+      <a href="chat.html"
+        ><img src="gambar/ikon-chat.png" alt="" /><span>Chat with Capy</span></a
+      >
+      <a href="hub.html"
+        ><img src="gambar/ikon-hub.png" alt="" /><span>Interact Hub</span></a
+      >
+      <a href="kontak.html"
+        ><img src="gambar/ikon-contact.png" alt="" /><span>Contact Us</span></a
+      >
+    </div>
+
+    <script>
+      var area = document.querySelector(".area-tidur");
+      var bubble = document.getElementById("bubble-titik");
+      var semuaTitik = document.querySelectorAll(".titik");
+      var aktif = null;
+
+      function aturPosisi() {
+        area.style.marginBottom = "0px";
+        if (!aktif) return;
+        var x = aktif.offsetLeft;
+        var lebar = bubble.offsetWidth;
+        // bubble di bawah titik, tapi tidak boleh keluar layar
+        var kiri = Math.max(
+          10,
+          Math.min(x - lebar / 2, area.clientWidth - lebar - 10),
+        );
+        var atas = aktif.offsetTop + aktif.offsetHeight / 2 + 26;
+        bubble.style.left = kiri + "px";
+        bubble.style.top = atas + "px";
+        bubble.style.setProperty(
+          "--ekor",
+          Math.max(30, Math.min(x - kiri, lebar - 30)) + "px",
+        );
+        // teks panjang: dorong bagian bawah halaman supaya tidak ketutupan
+        var lebih = atas + bubble.offsetHeight - area.clientHeight;
+        if (lebih > 0) area.style.marginBottom = lebih + 20 + "px";
+      }
+
+      function tutup() {
+        if (aktif) aktif.classList.remove("aktif");
+        aktif = null;
+        bubble.classList.remove("tampil");
+        aturPosisi();
+      }
+
+      semuaTitik.forEach(function (titik) {
+        titik.addEventListener("click", function () {
+          var sama = aktif === titik;
+          tutup();
+          if (sama) return; // klik titik yang sama = tutup
+          aktif = titik;
+          titik.classList.add("aktif");
+          bubble.innerHTML = document.getElementById(
+            titik.dataset.teks,
+          ).innerHTML;
+          bubble.classList.add("tampil");
+          aturPosisi();
+          bubble.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        });
+      });
+
+      // klik di luar bubble = tutup
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest(".titik, .bubble-titik")) tutup();
+      });
+      window.addEventListener("resize", aturPosisi);
+      window.addEventListener("load", aturPosisi);
+    </script>
+  </body>
+</html>
